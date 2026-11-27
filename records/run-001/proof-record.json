@@ -1,0 +1,88 @@
+{
+ "record_id": "VSK-001-VERIFIED-SHAPEKEYS-2026-11-27",
+ "record_type": "checker_result",
+ "standard": {
+  "name": "Proof Record",
+  "version": "0.3.0"
+ },
+ "subject": {
+  "kind": "skill",
+  "name": "verified-shapekeys — ARKit 52 + 15 visemes, created and checked",
+  "version": "verified-shapekeys-skill @ run 001",
+  "content_sha256": "e5b85a6fd654fcd27647f37746def13d642e4e8b0cd9cf7be4f3655e98f03d15"
+ },
+ "method": {
+  "tool": "The skill itself (shapekeys_verified.py) plus its checker (check_shapekeys.py), run headless in Blender",
+  "tool_version": "shapekeys_verified.py sha256:dbc6e9ad7a2a3803b07cc20ee633c03b405a0e278cd2a4578fbda116dff9d4c1; check_shapekeys.py sha256:f1a530a4cf3e8780ae9e51b33540d3d2b242a1e4b648959de81743ec70f37c4e",
+  "procedure": "Built a clean fixture (UV sphere named Head, no keys, sha256 fbb2ad898ba7e9b7758ec16917d5b547700d6d964486c4047151deb93a7c61c0). Ran create, then the checker on the saved file. Re-ran create on the keyed file and checked again. Tampered a copy (eyeBlinkLeft renamed to eyeBlinkLft, tongueOut deleted, mouthSmileLeft slider_max set to 0.5) and checked it. Ran --remove on a copy and checked the remainder. Every figure below is from the checker's own JSON output, filed beside this record.",
+  "measured_at": "2026-11-27",
+  "environment": "This VM, Blender 4.2.9 LTS (workspace/tools/blender/blender), headless"
+ },
+ "measurements": [
+  {
+   "name": "total shape keys after create (Basis + ARKit + visemes)",
+   "value": 68,
+   "target": 68,
+   "result": "pass"
+  },
+  {
+   "name": "ARKit keys present, spelled exactly",
+   "value": 52,
+   "target": 52,
+   "result": "pass"
+  },
+  {
+   "name": "viseme keys present, spelled exactly",
+   "value": 15,
+   "target": 15,
+   "result": "pass"
+  },
+  {
+   "name": "drivers present and correctly targeted",
+   "value": 52,
+   "target": 52,
+   "result": "pass"
+  },
+  {
+   "name": "new keys created by a second create run",
+   "value": 0,
+   "target": 0,
+   "result": "pass"
+  },
+  {
+   "name": "tampered file verdict",
+   "value": "FAIL — missing eyeBlinkLeft, missing tongueOut, slider range mouthSmileLeft, driver missing eyeBlinkLeft; extra key eyeBlinkLft noted",
+   "target": "FAIL with the tampering named",
+   "result": "pass"
+  },
+  {
+   "name": "keys of this skill remaining after --remove",
+   "value": 0,
+   "target": 0,
+   "result": "pass"
+  }
+ ],
+ "verdict": {
+  "result": "pass",
+  "summary": "Create, verify, re-run, tamper and remove all behaved as SKILL.md claims, measured on Blender 4.2.9 LTS."
+ },
+ "evidence": [
+  "records/run-001/RUN-LOG.md",
+  "records/run-001/measurements.json",
+  "records/run-001/check-clean.json",
+  "records/run-001/check-rerun.json",
+  "records/run-001/check-tampered.json",
+  "records/run-001/check-removed.json"
+ ],
+ "limitations": [
+  "Verified on Blender 4.2.9 LTS only; Blender 5.x compatibility is expected (bpy only) but unmeasured, and SKILL.md claims nothing for it.",
+  "Keys are created empty by design; the checker verifies names, counts, slider ranges, values and driver targets — not deformation quality."
+ ],
+ "context": {
+  "related_record_ids": []
+ },
+ "supersedes": null,
+ "issued_by": "Mira, record-keeper run on Biggs's go",
+ "issued_at": "2026-11-27T23:32:10Z",
+ "body_sha256": "52c3a3131c44a26d906e416a7120086fbfe76e4b1cd4a87685acca750f814bd2"
+}
